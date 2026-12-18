@@ -2,8 +2,16 @@
 // so the prototype needs no audio files. Browser-only: call from handlers and effects.
 
 export type SfxName =
-  | "correct" | "wrong" | "pick" | "drop" | "discover" | "complete"
-  | "achievement" | "xp" | "levelup" | "tap";
+  | "correct"
+  | "wrong"
+  | "pick"
+  | "drop"
+  | "discover"
+  | "complete"
+  | "achievement"
+  | "xp"
+  | "levelup"
+  | "tap";
 
 let ctx: AudioContext | null = null;
 let sfxOn = true;
@@ -26,8 +34,13 @@ function ac(): AudioContext | null {
 }
 
 function tone(
-  freq: number, start: number, dur: number, vol: number,
-  type: OscillatorType = "triangle", dest?: AudioNode, slideTo?: number,
+  freq: number,
+  start: number,
+  dur: number,
+  vol: number,
+  type: OscillatorType = "triangle",
+  dest?: AudioNode,
+  slideTo?: number,
 ) {
   const c = ac();
   if (!c) return;
@@ -50,16 +63,43 @@ export function sfx(name: SfxName) {
   if (!sfxOn) return;
   const v = sfxVol * 0.35;
   switch (name) {
-    case "correct": tone(660, 0, 0.12, v); tone(880, 0.09, 0.14, v); tone(1320, 0.18, 0.22, v); break;
-    case "wrong": tone(220, 0, 0.18, v, "sawtooth", undefined, 150); tone(160, 0.14, 0.24, v * 0.8, "sawtooth", undefined, 110); break;
-    case "pick": tone(520, 0, 0.07, v * 0.7, "square"); break;
-    case "drop": tone(300, 0, 0.09, v * 0.8, "square", undefined, 420); break;
-    case "tap": tone(740, 0, 0.05, v * 0.5); break;
-    case "discover": tone(523, 0, 0.1, v); tone(784, 0.08, 0.1, v); tone(1047, 0.16, 0.3, v, "sine"); break;
-    case "xp": tone(988, 0, 0.08, v * 0.8, "square"); tone(1319, 0.07, 0.16, v * 0.8, "square"); break;
-    case "complete": [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, v)); break;
-    case "achievement": [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.09, 0.3, v, "sine")); tone(1568, 0.45, 0.5, v, "triangle"); break;
-    case "levelup": [392, 523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.08, 0.3, v, "square")); break;
+    case "correct":
+      tone(660, 0, 0.12, v);
+      tone(880, 0.09, 0.14, v);
+      tone(1320, 0.18, 0.22, v);
+      break;
+    case "wrong":
+      tone(220, 0, 0.18, v, "sawtooth", undefined, 150);
+      tone(160, 0.14, 0.24, v * 0.8, "sawtooth", undefined, 110);
+      break;
+    case "pick":
+      tone(520, 0, 0.07, v * 0.7, "square");
+      break;
+    case "drop":
+      tone(300, 0, 0.09, v * 0.8, "square", undefined, 420);
+      break;
+    case "tap":
+      tone(740, 0, 0.05, v * 0.5);
+      break;
+    case "discover":
+      tone(523, 0, 0.1, v);
+      tone(784, 0.08, 0.1, v);
+      tone(1047, 0.16, 0.3, v, "sine");
+      break;
+    case "xp":
+      tone(988, 0, 0.08, v * 0.8, "square");
+      tone(1319, 0.07, 0.16, v * 0.8, "square");
+      break;
+    case "complete":
+      [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, v));
+      break;
+    case "achievement":
+      [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.09, 0.3, v, "sine"));
+      tone(1568, 0.45, 0.5, v, "triangle");
+      break;
+    case "levelup":
+      [392, 523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.08, 0.3, v, "square"));
+      break;
   }
 }
 
@@ -92,7 +132,12 @@ function stopMusic() {
   musicGain = null;
 }
 
-export function configureAudio(o: { sfx: boolean; sfxVolume: number; music: boolean; musicVolume: number }) {
+export function configureAudio(o: {
+  sfx: boolean;
+  sfxVolume: number;
+  music: boolean;
+  musicVolume: number;
+}) {
   sfxOn = o.sfx;
   sfxVol = o.sfxVolume;
   musicVol = o.musicVolume * 0.6;

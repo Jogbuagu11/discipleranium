@@ -12,40 +12,67 @@ type Narrator = ReturnType<typeof useNarrator>;
 
 /** Speaker button with pause, replay and speed. Pass `segments` to be told which one is being read. */
 export function ReadAloudControls({
-  narrator, segments, label, tone = "dark",
-}: { narrator: Narrator; segments: string[]; label: string; tone?: "dark" | "paper" }) {
+  narrator,
+  segments,
+  label,
+  tone = "dark",
+}: {
+  narrator: Narrator;
+  segments: string[];
+  label: string;
+  tone?: "dark" | "paper";
+}) {
   const { s, setSettings } = useGame();
   if (!s.settings.narration) return null;
   const supported = speechSupported();
   const active = narrator.state !== "idle";
   const base = cn(
     "inline-flex items-center gap-1.5 rounded-md border-2 border-ink px-2.5 py-1 text-xs font-bold uppercase tracking-wide transition-colors",
-    tone === "paper" ? "bg-paper-foreground text-paper hover:bg-primary" : "bg-secondary text-secondary-foreground hover:bg-accent",
+    tone === "paper"
+      ? "bg-paper-foreground text-paper hover:bg-primary"
+      : "bg-secondary text-secondary-foreground hover:bg-accent",
   );
   const rate = s.settings.narrationRate;
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       {!active ? (
-        <button type="button" className={base} disabled={!supported} onClick={() => narrator.play(segments)} aria-label={`Read aloud: ${label}`}>
+        <button
+          type="button"
+          className={base}
+          disabled={!supported}
+          onClick={() => narrator.play(segments)}
+          aria-label={`Read aloud: ${label}`}
+        >
           <Volume2 className="size-4" aria-hidden /> Listen
         </button>
       ) : (
         <>
           <button
-            type="button" className={base}
+            type="button"
+            className={base}
             onClick={() => (narrator.state === "playing" ? narrator.pause() : narrator.resume())}
             aria-label={narrator.state === "playing" ? "Pause narration" : "Resume narration"}
           >
-            {narrator.state === "playing" ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+            {narrator.state === "playing" ? (
+              <Pause className="size-4" aria-hidden />
+            ) : (
+              <Play className="size-4" aria-hidden />
+            )}
             {narrator.state === "playing" ? "Pause" : "Resume"}
           </button>
-          <button type="button" className={base} onClick={() => narrator.play(segments)} aria-label="Replay narration from the start">
+          <button
+            type="button"
+            className={base}
+            onClick={() => narrator.play(segments)}
+            aria-label="Replay narration from the start"
+          >
             <RotateCcw className="size-4" aria-hidden /> Replay
           </button>
         </>
       )}
       <button
-        type="button" className={base}
+        type="button"
+        className={base}
         onClick={() => {
           const i = RATES.indexOf(rate);
           setSettings({ narrationRate: RATES[(i + 1) % RATES.length] ?? 1 });
@@ -54,13 +81,23 @@ export function ReadAloudControls({
       >
         {rate}×
       </button>
-      {!supported ? <span className="text-xs opacity-80">Read-aloud isn't available in this browser.</span> : null}
+      {!supported ? (
+        <span className="text-xs opacity-80">Read-aloud isn't available in this browser.</span>
+      ) : null}
     </div>
   );
 }
 
 /** A paragraph that can be read aloud, highlighting each sentence as it is spoken. */
-export function Narrated({ text, className, label }: { text: string; className?: string; label?: string }) {
+export function Narrated({
+  text,
+  className,
+  label,
+}: {
+  text: string;
+  className?: string;
+  label?: string;
+}) {
   const { s } = useGame();
   const narrator = useNarrator(s.settings.narrationRate);
   const parts = useMemo(() => splitSentences(text), [text]);
@@ -68,7 +105,13 @@ export function Narrated({ text, className, label }: { text: string; className?:
     <div className={className}>
       <p className="leading-relaxed">
         {parts.map((p, i) => (
-          <span key={i} className={cn("rounded-sm transition-colors", narrator.index === i && "bg-amber text-ink")}>
+          <span
+            key={i}
+            className={cn(
+              "rounded-sm transition-colors",
+              narrator.index === i && "bg-amber text-ink",
+            )}
+          >
             {p}{" "}
           </span>
         ))}
@@ -103,7 +146,17 @@ type ScriptureProps = {
 
 /** KJV passage on a "paper" panel with synchronized narration that highlights the verse being read. */
 export function Scripture({
-  reference, verses, glossary, explored = [], onWord, onPickVerse, pickedWrong, pickedRight, mark, onActiveVerse, className,
+  reference,
+  verses,
+  glossary,
+  explored = [],
+  onWord,
+  onPickVerse,
+  pickedWrong,
+  pickedRight,
+  mark,
+  onActiveVerse,
+  className,
 }: ScriptureProps) {
   const { s } = useGame();
   const narrator = useNarrator(s.settings.narrationRate);
@@ -116,7 +169,9 @@ export function Scripture({
 
   const re = useMemo(() => {
     if (glossary) {
-      const keys = Object.keys(glossary).sort((a, b) => b.length - a.length).map(escapeRe);
+      const keys = Object.keys(glossary)
+        .sort((a, b) => b.length - a.length)
+        .map(escapeRe);
       return keys.length ? new RegExp(`\\b(${keys.join("|")})\\b`, "gi") : null;
     }
     const term = mark?.trim();
@@ -131,17 +186,28 @@ export function Scripture({
       if (glossary && onWord) {
         return (
           <button
-            key={i} type="button" onClick={(e) => { e.stopPropagation(); onWord(key); }}
+            key={i}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onWord(key);
+            }}
             className={cn(
               "rounded-sm px-0.5 font-bold underline decoration-2 underline-offset-4 transition-colors",
-              explored.includes(key) ? "bg-lime/60 decoration-paper-foreground" : "bg-paper-mark decoration-primary hover:bg-amber",
+              explored.includes(key)
+                ? "bg-lime/60 decoration-paper-foreground"
+                : "bg-paper-mark decoration-primary hover:bg-amber",
             )}
           >
             {part}
           </button>
         );
       }
-      return <mark key={i} className="rounded-sm bg-amber px-0.5 font-bold text-ink">{part}</mark>;
+      return (
+        <mark key={i} className="rounded-sm bg-amber px-0.5 font-bold text-ink">
+          {part}
+        </mark>
+      );
     });
   };
 
@@ -168,11 +234,19 @@ export function Scripture({
             pickedWrong === v.n && "animate-shake bg-destructive/25",
           );
           return onPickVerse ? (
-            <button key={v.n} type="button" className={cn(cls, "hover:bg-paper-mark/70")} onClick={() => onPickVerse(v.n)} aria-label={`Verse ${v.n}: ${v.t}`}>
+            <button
+              key={v.n}
+              type="button"
+              className={cn(cls, "hover:bg-paper-mark/70")}
+              onClick={() => onPickVerse(v.n)}
+              aria-label={`Verse ${v.n}: ${v.t}`}
+            >
               {body}
             </button>
           ) : (
-            <p key={v.n} className={cls}>{body}</p>
+            <p key={v.n} className={cls}>
+              {body}
+            </p>
           );
         })}
       </div>

@@ -110,13 +110,16 @@ export function useNarrator(rate: number) {
     setState("playing");
   }, []);
 
-  useEffect(() => () => {
-    token.current++;
-    if (activeStop === stopRef.current) {
-      activeStop = null;
-      if (speechSupported()) window.speechSynthesis.cancel();
-    }
-  }, []);
+  useEffect(
+    () => () => {
+      token.current++;
+      if (activeStop === stopRef.current) {
+        activeStop = null;
+        if (speechSupported()) window.speechSynthesis.cancel();
+      }
+    },
+    [],
+  );
 
   return { state, index, play, pause, resume, stop };
 }

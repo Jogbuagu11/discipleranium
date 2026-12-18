@@ -1,5 +1,14 @@
 // Local demo progress: everything is kept in this browser's storage, no account or backend.
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { toast } from "sonner";
 
 import { LESSONS } from "@/data/lessons";
@@ -20,7 +29,14 @@ export type Settings = {
   unlockAll: boolean;
 };
 
-export type Struggle = { id: string; label: string; lessonId: string; stage: number; misses: number; resolved: boolean };
+export type Struggle = {
+  id: string;
+  label: string;
+  lessonId: string;
+  stage: number;
+  misses: number;
+  resolved: boolean;
+};
 export type SavedResponse = { prompt: string; text: string; date: string };
 
 export type GameState = {
@@ -48,33 +64,146 @@ export type GameState = {
 };
 
 export const DEFAULT_STATE: GameState = {
-  onboarded: false, name: "Explorer", avatar: "Zap", color: "primary",
-  xp: 0, streak: 0, lastActive: null,
-  stagesDone: {}, items: {}, savedVocab: [], practiced: {}, savedScriptures: [],
-  sentences: {}, responses: {}, reflections: [], discoveries: [], struggles: [],
-  achievements: [], artifacts: [], dailyDone: null,
+  onboarded: false,
+  name: "Explorer",
+  avatar: "Zap",
+  color: "primary",
+  xp: 0,
+  streak: 0,
+  lastActive: null,
+  stagesDone: {},
+  items: {},
+  savedVocab: [],
+  practiced: {},
+  savedScriptures: [],
+  sentences: {},
+  responses: {},
+  reflections: [],
+  discoveries: [],
+  struggles: [],
+  achievements: [],
+  artifacts: [],
+  dailyDone: null,
   settings: {
-    textSize: "m", reducedMotion: false, highContrast: false, captions: true,
-    narration: true, narrationRate: 1, music: false, musicVolume: 0.4, sfx: true, sfxVolume: 0.7,
+    textSize: "m",
+    reducedMotion: false,
+    highContrast: false,
+    captions: true,
+    narration: true,
+    narrationRate: 1,
+    music: false,
+    musicVolume: 0.4,
+    sfx: true,
+    sfxVolume: 0.7,
     unlockAll: false,
   },
 };
 
-export const ACHIEVEMENTS: { id: string; name: string; desc: string; icon: string; test: (s: GameState) => boolean }[] = [
-  { id: "first-steps", name: "First Steps", desc: "Finish Scripture Exploration.", icon: "Footprints", test: (s) => stageDone(s, 1) },
-  { id: "full-basket", name: "Full Basket", desc: "Discover all nine words.", icon: "Apple", test: (s) => stageDone(s, 2) },
-  { id: "word-collector", name: "Word Collector", desc: "Save 5 words to your collection.", icon: "BookMarked", test: (s) => s.savedVocab.length >= 5 },
-  { id: "gap-filler", name: "Gap Filler", desc: "Complete every paragraph.", icon: "Puzzle", test: (s) => stageDone(s, 3) },
-  { id: "wordsmith", name: "Wordsmith", desc: "Write a sentence for all nine words.", icon: "PenLine", test: (s) => stageDone(s, 4) },
-  { id: "sleuth", name: "Scripture Sleuth", desc: "Crack all nine detective cases.", icon: "Search", test: (s) => stageDone(s, 5) },
-  { id: "wise-choices", name: "Wise Choices", desc: "Finish the real-world challenges.", icon: "Compass", test: (s) => stageDone(s, 6) },
-  { id: "deep-roots", name: "Deep Roots", desc: "Finish the deeper investigation.", icon: "Sprout", test: (s) => stageDone(s, 7) },
-  { id: "polymath", name: "Polymath", desc: "Make all four academic discoveries.", icon: "GraduationCap", test: (s) => stageDone(s, 8) },
-  { id: "orchard-champion", name: "Orchard Champion", desc: "Complete Lesson One.", icon: "Trophy", test: (s) => stageDone(s, 9) },
-  { id: "bounce-back", name: "Bounce Back", desc: "Get a question right after missing it.", icon: "RefreshCw", test: (s) => s.struggles.some((x) => x.resolved) },
-  { id: "thinker", name: "Deep Thinker", desc: "Write a personal reflection.", icon: "Lightbulb", test: (s) => s.reflections.length >= 1 },
-  { id: "streak-3", name: "On a Roll", desc: "Learn three days in a row.", icon: "Flame", test: (s) => s.streak >= 3 },
-  { id: "level-3", name: "Rising Investigator", desc: "Reach level 3.", icon: "Star", test: (s) => levelInfo(s.xp).level >= 3 },
+export const ACHIEVEMENTS: {
+  id: string;
+  name: string;
+  desc: string;
+  icon: string;
+  test: (s: GameState) => boolean;
+}[] = [
+  {
+    id: "first-steps",
+    name: "First Steps",
+    desc: "Finish Scripture Exploration.",
+    icon: "Footprints",
+    test: (s) => stageDone(s, 1),
+  },
+  {
+    id: "full-basket",
+    name: "Full Basket",
+    desc: "Discover all nine words.",
+    icon: "Apple",
+    test: (s) => stageDone(s, 2),
+  },
+  {
+    id: "word-collector",
+    name: "Word Collector",
+    desc: "Save 5 words to your collection.",
+    icon: "BookMarked",
+    test: (s) => s.savedVocab.length >= 5,
+  },
+  {
+    id: "gap-filler",
+    name: "Gap Filler",
+    desc: "Complete every paragraph.",
+    icon: "Puzzle",
+    test: (s) => stageDone(s, 3),
+  },
+  {
+    id: "wordsmith",
+    name: "Wordsmith",
+    desc: "Write a sentence for all nine words.",
+    icon: "PenLine",
+    test: (s) => stageDone(s, 4),
+  },
+  {
+    id: "sleuth",
+    name: "Scripture Sleuth",
+    desc: "Crack all nine detective cases.",
+    icon: "Search",
+    test: (s) => stageDone(s, 5),
+  },
+  {
+    id: "wise-choices",
+    name: "Wise Choices",
+    desc: "Finish the real-world challenges.",
+    icon: "Compass",
+    test: (s) => stageDone(s, 6),
+  },
+  {
+    id: "deep-roots",
+    name: "Deep Roots",
+    desc: "Finish the deeper investigation.",
+    icon: "Sprout",
+    test: (s) => stageDone(s, 7),
+  },
+  {
+    id: "polymath",
+    name: "Polymath",
+    desc: "Make all four academic discoveries.",
+    icon: "GraduationCap",
+    test: (s) => stageDone(s, 8),
+  },
+  {
+    id: "orchard-champion",
+    name: "Orchard Champion",
+    desc: "Complete Lesson One.",
+    icon: "Trophy",
+    test: (s) => stageDone(s, 9),
+  },
+  {
+    id: "bounce-back",
+    name: "Bounce Back",
+    desc: "Get a question right after missing it.",
+    icon: "RefreshCw",
+    test: (s) => s.struggles.some((x) => x.resolved),
+  },
+  {
+    id: "thinker",
+    name: "Deep Thinker",
+    desc: "Write a personal reflection.",
+    icon: "Lightbulb",
+    test: (s) => s.reflections.length >= 1,
+  },
+  {
+    id: "streak-3",
+    name: "On a Roll",
+    desc: "Learn three days in a row.",
+    icon: "Flame",
+    test: (s) => s.streak >= 3,
+  },
+  {
+    id: "level-3",
+    name: "Rising Investigator",
+    desc: "Reach level 3.",
+    icon: "Star",
+    test: (s) => levelInfo(s.xp).level >= 3,
+  },
 ];
 
 function stageDone(s: GameState, n: number): boolean {
@@ -113,7 +242,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
       const raw = window.localStorage.getItem(KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<GameState>;
-        const merged: GameState = { ...DEFAULT_STATE, ...parsed, settings: { ...DEFAULT_STATE.settings, ...(parsed.settings ?? {}) } };
+        const merged: GameState = {
+          ...DEFAULT_STATE,
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings ?? {}) },
+        };
         ref.current = merged;
         setS(merged);
       }
@@ -132,14 +265,21 @@ export function GameProvider({ children }: { children: ReactNode }) {
     if (next.xp > prev.xp) {
       const today = dayKey(new Date());
       if (next.lastActive !== today) {
-        next = { ...next, streak: nextStreak(next.lastActive, today, next.streak), lastActive: today };
+        next = {
+          ...next,
+          streak: nextStreak(next.lastActive, today, next.streak),
+          lastActive: today,
+        };
       }
     }
     const have = new Set(next.achievements.map((a) => a.id));
     const earned = ACHIEVEMENTS.filter((a) => !have.has(a.id) && a.test(next));
     if (earned.length) {
       const date = new Date().toISOString();
-      next = { ...next, achievements: [...next.achievements, ...earned.map((a) => ({ id: a.id, date }))] };
+      next = {
+        ...next,
+        achievements: [...next.achievements, ...earned.map((a) => ({ id: a.id, date }))],
+      };
     }
     ref.current = next;
     setS(next);
@@ -153,13 +293,18 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const after = levelInfo(next.xp);
     if (after.level > before.level) {
       sfx("levelup");
-      toast(`Level ${after.level}: ${after.title}!`, { description: "You levelled up. New avatar options may be unlocked." });
+      toast(`Level ${after.level}: ${after.title}!`, {
+        description: "You levelled up. New avatar options may be unlocked.",
+      });
     }
     earned.forEach((a, i) => {
-      setTimeout(() => {
-        sfx("achievement");
-        toast(`Achievement unlocked: ${a.name}`, { description: a.desc });
-      }, 500 + i * 700);
+      setTimeout(
+        () => {
+          sfx("achievement");
+          toast(`Achievement unlocked: ${a.name}`, { description: a.desc });
+        },
+        500 + i * 700,
+      );
     });
   }, []);
 
@@ -169,7 +314,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
     el.dataset["text"] = st.textSize;
     el.dataset["contrast"] = st.highContrast ? "high" : "normal";
     el.dataset["motion"] = st.reducedMotion ? "reduce" : "full";
-    configureAudio({ sfx: st.sfx, sfxVolume: st.sfxVolume, music: st.music, musicVolume: st.musicVolume });
+    configureAudio({
+      sfx: st.sfx,
+      sfxVolume: st.sfxVolume,
+      music: st.music,
+      musicVolume: st.musicVolume,
+    });
   }, [s.settings]);
 
   const api = useMemo<Ctx>(() => {
@@ -180,7 +330,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
       toast(`+${n} XP`, why ? { description: why, duration: 1800 } : { duration: 1800 });
     };
     return {
-      s, hydrated, update, addXp,
+      s,
+      hydrated,
+      update,
+      addXp,
       markItem: (key, id, xp = 0, why) => {
         const done = ref.current.items[key] ?? [];
         if (done.includes(id)) return false;
@@ -196,14 +349,20 @@ export function GameProvider({ children }: { children: ReactNode }) {
         update((p) => ({
           ...p,
           stagesDone: { ...p.stagesDone, [lessonId]: [...(p.stagesDone[lessonId] ?? []), stage] },
-          artifacts: meta && !p.artifacts.includes(meta.artifact.id) ? [...p.artifacts, meta.artifact.id] : p.artifacts,
+          artifacts:
+            meta && !p.artifacts.includes(meta.artifact.id)
+              ? [...p.artifacts, meta.artifact.id]
+              : p.artifacts,
         }));
         sfx("complete");
         if (meta) addXp(meta.bonusXp, `Stage ${stage} complete`);
       },
       toggleVocab: (id) => {
         const has = ref.current.savedVocab.includes(id);
-        update((p) => ({ ...p, savedVocab: has ? p.savedVocab.filter((x) => x !== id) : [...p.savedVocab, id] }));
+        update((p) => ({
+          ...p,
+          savedVocab: has ? p.savedVocab.filter((x) => x !== id) : [...p.savedVocab, id],
+        }));
         sfx(has ? "tap" : "discover");
       },
       saveScripture: (r) => {
@@ -211,7 +370,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
         update((p) => ({ ...p, savedScriptures: [...p.savedScriptures, r] }));
       },
       saveResponse: (id, prompt, text) =>
-        update((p) => ({ ...p, responses: { ...p.responses, [id]: { prompt, text, date: new Date().toISOString() } } })),
+        update((p) => ({
+          ...p,
+          responses: { ...p.responses, [id]: { prompt, text, date: new Date().toISOString() } },
+        })),
       addDiscovery: (id) => {
         if (ref.current.discoveries.includes(id)) return;
         update((p) => ({ ...p, discoveries: [...p.discoveries, id] }));
@@ -222,14 +384,22 @@ export function GameProvider({ children }: { children: ReactNode }) {
           return {
             ...p,
             struggles: ex
-              ? p.struggles.map((x) => (x.id === id ? { ...x, misses: x.misses + 1, resolved: false } : x))
-              : [...p.struggles, { id, label, lessonId: "fruit-of-the-spirit", stage, misses: 1, resolved: false }],
+              ? p.struggles.map((x) =>
+                  x.id === id ? { ...x, misses: x.misses + 1, resolved: false } : x,
+                )
+              : [
+                  ...p.struggles,
+                  { id, label, lessonId: "fruit-of-the-spirit", stage, misses: 1, resolved: false },
+                ],
           };
         }),
       resolve: (id) => {
         const ex = ref.current.struggles.find((x) => x.id === id);
         if (!ex || ex.resolved) return;
-        update((p) => ({ ...p, struggles: p.struggles.map((x) => (x.id === id ? { ...x, resolved: true } : x)) }));
+        update((p) => ({
+          ...p,
+          struggles: p.struggles.map((x) => (x.id === id ? { ...x, resolved: true } : x)),
+        }));
       },
       setSettings: (patch) => update((p) => ({ ...p, settings: { ...p.settings, ...patch } })),
       reset: () => {

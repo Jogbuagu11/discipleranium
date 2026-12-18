@@ -86,8 +86,20 @@ function editDistance(a: string, b: string): number {
 }
 
 const SITUATION_CUES = [
-  "when", "because", "by", "even though", "although", "instead", "after", "while",
-  "so", "but", "until", "before", "since", "as",
+  "when",
+  "because",
+  "by",
+  "even though",
+  "although",
+  "instead",
+  "after",
+  "while",
+  "so",
+  "but",
+  "until",
+  "before",
+  "since",
+  "as",
 ];
 
 export type SentenceCheck = {

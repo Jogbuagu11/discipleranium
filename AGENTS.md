@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep this prototype frontend-only: game progress and settings use the `GameProvider` and browser storage, with no authentication or remote database, as requested.
+- Lesson metadata and teaching content live in `src/data/`; reusable activities live in `src/components/activities/`, and lesson stages in `src/components/stages/`, so more lessons can use the same interface.
+- Pure progression and writing-check rules live in `src/lib/progress.ts` and have unit tests in `src/test/`; browser speech and audio are isolated in client-safe helpers called after hydration or from handlers.
+- Use the semantic "night arcade" theme in `src/styles.css`; lesson accents select existing colour tokens rather than literal colours.

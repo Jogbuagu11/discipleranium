@@ -137,7 +137,12 @@
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
-  --gradient-hero: linear-gradient(135deg, oklch(0.45 0.25 300), oklch(0.26 0.14 280) 60%, oklch(0.3 0.12 235));
+  --gradient-hero: linear-gradient(
+    135deg,
+    oklch(0.45 0.25 300),
+    oklch(0.26 0.14 280) 60%,
+    oklch(0.3 0.12 235)
+  );
   --gradient-xp: linear-gradient(90deg, var(--cyan), var(--lime));
 }
 
@@ -184,31 +189,70 @@ html[data-motion="reduce"] *::after {
 }
 
 @keyframes pop-in {
-  from { opacity: 0; transform: scale(0.85) translateY(8px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 @keyframes rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-7px) rotate(-1deg); }
-  40% { transform: translateX(6px) rotate(1deg); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(3px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(6px) rotate(1deg);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
 }
 @keyframes floaty {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 @keyframes glow {
-  0%, 100% { filter: drop-shadow(0 0 4px var(--lesson)); }
-  50% { filter: drop-shadow(0 0 16px var(--lesson)); }
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px var(--lesson));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px var(--lesson));
+  }
 }
 @keyframes confetti {
-  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(105vh) rotate(720deg); opacity: 0.9; }
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0.9;
+  }
 }
 
 /* Comic "ink" outline with a hard offset shadow */
@@ -221,15 +265,30 @@ html[data-motion="reduce"] *::after {
   box-shadow: 7px 7px 0 0 var(--ink);
 }
 @utility pop-press {
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-  &:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 0 var(--ink); }
-  &:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 0 var(--ink); }
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+  &:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0 0 var(--ink);
+  }
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 0 var(--ink);
+  }
 }
 @utility text-outline {
-  text-shadow: 2px 2px 0 var(--ink), -1px -1px 0 var(--ink), 1px -1px 0 var(--ink), -1px 1px 0 var(--ink);
+  text-shadow:
+    2px 2px 0 var(--ink),
+    -1px -1px 0 var(--ink),
+    1px -1px 0 var(--ink),
+    -1px 1px 0 var(--ink);
 }
 @utility halftone {
-  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 14%, transparent) 1px, transparent 1.5px);
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
+    transparent 1.5px
+  );
   background-size: 10px 10px;
 }
 @utility bg-hero {
@@ -248,11 +307,21 @@ html[data-motion="reduce"] *::after {
     color: var(--color-foreground);
     font-family: var(--font-sans);
     background-image:
-      radial-gradient(60rem 30rem at 10% -10%, color-mix(in oklab, var(--primary) 28%, transparent), transparent),
-      radial-gradient(50rem 30rem at 110% 10%, color-mix(in oklab, var(--cyan) 12%, transparent), transparent);
+      radial-gradient(
+        60rem 30rem at 10% -10%,
+        color-mix(in oklab, var(--primary) 28%, transparent),
+        transparent
+      ),
+      radial-gradient(
+        50rem 30rem at 110% 10%,
+        color-mix(in oklab, var(--cyan) 12%, transparent),
+        transparent
+      );
     background-attachment: fixed;
   }
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-display);
     letter-spacing: 0.03em;
     font-weight: 400;
@@ -262,7 +331,8 @@ html[data-motion="reduce"] *::after {
     outline: 3px solid var(--cyan);
     outline-offset: 2px;
   }
-  button:not(:disabled), [role="button"] {
+  button:not(:disabled),
+  [role="button"] {
     cursor: pointer;
   }
 }

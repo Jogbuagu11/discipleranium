@@ -10,33 +10,142 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChallengesRouteImport } from './routes/challenges'
+import { Route as JournalRouteImport } from './routes/journal'
+import { Route as RewardsRouteImport } from './routes/rewards'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SourcesRouteImport } from './routes/sources'
+import { Route as VocabularyRouteImport } from './routes/vocabulary'
+import { Route as LessonsLessonIdRouteImport } from './routes/lessons.$lessonId'
+import { Route as LessonsLessonIdStagesStageIdRouteImport } from './routes/lessons.$lessonId_.stages.$stageId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChallengesRoute = ChallengesRouteImport.update({
+  id: '/challenges',
+  path: '/challenges',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RewardsRoute = RewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SourcesRoute = SourcesRouteImport.update({
+  id: '/sources',
+  path: '/sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VocabularyRoute = VocabularyRouteImport.update({
+  id: '/vocabulary',
+  path: '/vocabulary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LessonsLessonIdRoute = LessonsLessonIdRouteImport.update({
+  id: '/lessons/$lessonId',
+  path: '/lessons/$lessonId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LessonsLessonIdStagesStageIdRoute =
+  LessonsLessonIdStagesStageIdRouteImport.update({
+    id: '/lessons/$lessonId_/stages/$stageId',
+    path: '/lessons/$lessonId/stages/$stageId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/challenges': typeof ChallengesRoute
+  '/journal': typeof JournalRoute
+  '/rewards': typeof RewardsRoute
+  '/settings': typeof SettingsRoute
+  '/sources': typeof SourcesRoute
+  '/vocabulary': typeof VocabularyRoute
+  '/lessons/$lessonId': typeof LessonsLessonIdRoute
+  '/lessons/$lessonId/stages/$stageId': typeof LessonsLessonIdStagesStageIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/challenges': typeof ChallengesRoute
+  '/journal': typeof JournalRoute
+  '/rewards': typeof RewardsRoute
+  '/settings': typeof SettingsRoute
+  '/sources': typeof SourcesRoute
+  '/vocabulary': typeof VocabularyRoute
+  '/lessons/$lessonId': typeof LessonsLessonIdRoute
+  '/lessons/$lessonId/stages/$stageId': typeof LessonsLessonIdStagesStageIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/challenges': typeof ChallengesRoute
+  '/journal': typeof JournalRoute
+  '/rewards': typeof RewardsRoute
+  '/settings': typeof SettingsRoute
+  '/sources': typeof SourcesRoute
+  '/vocabulary': typeof VocabularyRoute
+  '/lessons/$lessonId': typeof LessonsLessonIdRoute
+  '/lessons/$lessonId_/stages/$stageId': typeof LessonsLessonIdStagesStageIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/challenges'
+    | '/journal'
+    | '/rewards'
+    | '/settings'
+    | '/sources'
+    | '/vocabulary'
+    | '/lessons/$lessonId'
+    | '/lessons/$lessonId/stages/$stageId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/challenges'
+    | '/journal'
+    | '/rewards'
+    | '/settings'
+    | '/sources'
+    | '/vocabulary'
+    | '/lessons/$lessonId'
+    | '/lessons/$lessonId/stages/$stageId'
+  id:
+    | '__root__'
+    | '/'
+    | '/challenges'
+    | '/journal'
+    | '/rewards'
+    | '/settings'
+    | '/sources'
+    | '/vocabulary'
+    | '/lessons/$lessonId'
+    | '/lessons/$lessonId_/stages/$stageId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChallengesRoute: typeof ChallengesRoute
+  JournalRoute: typeof JournalRoute
+  RewardsRoute: typeof RewardsRoute
+  SettingsRoute: typeof SettingsRoute
+  SourcesRoute: typeof SourcesRoute
+  VocabularyRoute: typeof VocabularyRoute
+  LessonsLessonIdRoute: typeof LessonsLessonIdRoute
+  LessonsLessonIdStagesStageIdRoute: typeof LessonsLessonIdStagesStageIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +157,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/challenges': {
+      id: '/challenges'
+      path: '/challenges'
+      fullPath: '/challenges'
+      preLoaderRoute: typeof ChallengesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rewards': {
+      id: '/rewards'
+      path: '/rewards'
+      fullPath: '/rewards'
+      preLoaderRoute: typeof RewardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sources': {
+      id: '/sources'
+      path: '/sources'
+      fullPath: '/sources'
+      preLoaderRoute: typeof SourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vocabulary': {
+      id: '/vocabulary'
+      path: '/vocabulary'
+      fullPath: '/vocabulary'
+      preLoaderRoute: typeof VocabularyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lessons/$lessonId': {
+      id: '/lessons/$lessonId'
+      path: '/lessons/$lessonId'
+      fullPath: '/lessons/$lessonId'
+      preLoaderRoute: typeof LessonsLessonIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lessons/$lessonId_/stages/$stageId': {
+      id: '/lessons/$lessonId_/stages/$stageId'
+      path: '/lessons/$lessonId/stages/$stageId'
+      fullPath: '/lessons/$lessonId/stages/$stageId'
+      preLoaderRoute: typeof LessonsLessonIdStagesStageIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChallengesRoute: ChallengesRoute,
+  JournalRoute: JournalRoute,
+  RewardsRoute: RewardsRoute,
+  SettingsRoute: SettingsRoute,
+  SourcesRoute: SourcesRoute,
+  VocabularyRoute: VocabularyRoute,
+  LessonsLessonIdRoute: LessonsLessonIdRoute,
+  LessonsLessonIdStagesStageIdRoute: LessonsLessonIdStagesStageIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

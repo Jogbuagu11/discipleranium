@@ -13,7 +13,14 @@ import { cn } from "@/lib/utils";
  * Paragraph with gaps and a word bank. Words can be dragged into a gap, or tapped and then
  * placed with a second tap (also works with the keyboard). A wrong word is explained, not just refused.
  */
-export function FillBlank({ parts, bank, describe, onBlank, onMiss, onDone }: {
+export function FillBlank({
+  parts,
+  bank,
+  describe,
+  onBlank,
+  onMiss,
+  onDone,
+}: {
   parts: ParagraphPart[];
   bank: string[];
   describe: (word: string) => string;
@@ -27,7 +34,11 @@ export function FillBlank({ parts, bank, describe, onBlank, onMiss, onDone }: {
   const [placed, setPlaced] = useState<Record<string, string>>({});
   const [sel, setSel] = useState<string | null>(null);
   const [tries, setTries] = useState<Record<string, number>>({});
-  const [note, setNote] = useState<{ tone: "good" | "try" | "info"; title: string; body: string } | null>(null);
+  const [note, setNote] = useState<{
+    tone: "good" | "try" | "info";
+    title: string;
+    body: string;
+  } | null>(null);
   const [shake, setShake] = useState<string | null>(null);
 
   const attempt = (blank: Blank, word: string | null) => {
@@ -65,15 +76,28 @@ export function FillBlank({ parts, bank, describe, onBlank, onMiss, onDone }: {
           typeof p === "string" ? (
             <span key={i}>{p}</span>
           ) : placed[p.id] ? (
-            <span key={p.id} className="animate-pop-in mx-1 inline-block rounded-md border-2 border-ink bg-lime px-2 font-extrabold text-ink">{placed[p.id]}</span>
+            <span
+              key={p.id}
+              className="animate-pop-in mx-1 inline-block rounded-md border-2 border-ink bg-lime px-2 font-extrabold text-ink"
+            >
+              {placed[p.id]}
+            </span>
           ) : (
             <button
-              key={p.id} type="button" onClick={() => attempt(p, sel)}
+              key={p.id}
+              type="button"
+              onClick={() => attempt(p, sel)}
               onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => { e.preventDefault(); attempt(p, e.dataTransfer.getData("text/plain")); }}
+              onDrop={(e) => {
+                e.preventDefault();
+                attempt(p, e.dataTransfer.getData("text/plain"));
+              }}
               aria-label={sel ? `Place ${sel} in this gap` : "Empty gap. Choose a word first."}
-              className={cn("mx-1 inline-block min-w-28 rounded-md border-3 border-dashed border-primary bg-paper-mark/60 px-3 align-baseline text-base font-bold text-primary",
-                shake === p.id && "animate-shake", sel && "bg-amber/70")}
+              className={cn(
+                "mx-1 inline-block min-w-28 rounded-md border-3 border-dashed border-primary bg-paper-mark/60 px-3 align-baseline text-base font-bold text-primary",
+                shake === p.id && "animate-shake",
+                sel && "bg-amber/70",
+              )}
             >
               {sel ? "drop here" : "?"}
             </button>
@@ -84,22 +108,40 @@ export function FillBlank({ parts, bank, describe, onBlank, onMiss, onDone }: {
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <ReadAloudControls narrator={narrator} segments={[speech]} label="the paragraph" />
         {firstOpen ? (
-          <button type="button" onClick={() => setNote({ tone: "info", title: "Hint for the next gap", body: firstOpen.hint })}
-            className="inline-flex items-center gap-1.5 rounded-md border-2 border-ink bg-secondary px-2.5 py-1 text-xs font-bold uppercase tracking-wide hover:bg-accent">
+          <button
+            type="button"
+            onClick={() =>
+              setNote({ tone: "info", title: "Hint for the next gap", body: firstOpen.hint })
+            }
+            className="inline-flex items-center gap-1.5 rounded-md border-2 border-ink bg-secondary px-2.5 py-1 text-xs font-bold uppercase tracking-wide hover:bg-accent"
+          >
             <Lightbulb className="size-4" aria-hidden /> Hint
           </button>
         ) : null}
       </div>
 
-      <p className="mt-5 text-xs font-bold uppercase tracking-widest text-cyan">Word bank — drag a word, or tap it and then tap a gap</p>
+      <p className="mt-5 text-xs font-bold uppercase tracking-widest text-cyan">
+        Word bank — drag a word, or tap it and then tap a gap
+      </p>
       <div className="mt-2 flex flex-wrap gap-2">
         {bank.map((w) => {
           const used = Object.values(placed).includes(w);
           return (
             <Btn
-              key={w} size="sm" variant={sel === w ? "amber" : "dark"} disabled={used} draggable={!used} aria-pressed={sel === w}
-              onDragStart={(e) => { e.dataTransfer.setData("text/plain", w); sfx("pick"); }}
-              onClick={() => { sfx("pick"); setSel(sel === w ? null : w); }}
+              key={w}
+              size="sm"
+              variant={sel === w ? "amber" : "dark"}
+              disabled={used}
+              draggable={!used}
+              aria-pressed={sel === w}
+              onDragStart={(e) => {
+                e.dataTransfer.setData("text/plain", w);
+                sfx("pick");
+              }}
+              onClick={() => {
+                sfx("pick");
+                setSel(sel === w ? null : w);
+              }}
               className="normal-case"
             >
               {w}
@@ -107,7 +149,11 @@ export function FillBlank({ parts, bank, describe, onBlank, onMiss, onDone }: {
           );
         })}
       </div>
-      {note ? <Feedback tone={note.tone} title={note.title}>{note.body}</Feedback> : null}
+      {note ? (
+        <Feedback tone={note.tone} title={note.title}>
+          {note.body}
+        </Feedback>
+      ) : null}
     </div>
   );
 }
