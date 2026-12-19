@@ -1,11 +1,12 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lock, Play } from "lucide-react";
 
 import { Scripture } from "@/components/game/ReadAloud";
 import { btnClass, Icon, Meter, Panel, Tag } from "@/components/game/ui";
 import { getLesson } from "@/data/lessons";
 import { passage } from "@/data/scripture";
 import { useGame } from "@/lib/store";
+import { usePurchase, isFreeTier } from "@/lib/purchases";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/lessons/$lessonId")({
@@ -51,8 +52,32 @@ export const Route = createFileRoute("/lessons/$lessonId")({
 function LessonPage() {
   const l = Route.useLoaderData();
   const { s } = useGame();
+  const { purchased } = usePurchase();
+  const locked = !isFreeTier(l.number) && !purchased;
   const done = s.stagesDone[l.id] ?? [];
   const next = l.stages.find((x) => !done.includes(x.n));
+
+  if (locked && l.playable) {
+    return (
+      <div className="space-y-6">
+        <Link to="/" className="inline-flex items-center gap-1 text-sm font-bold text-cyan">
+          <ArrowLeft className="size-4" aria-hidden /> Back to your adventure
+        </Link>
+        <Panel className="space-y-4 text-center">
+          <Lock className="mx-auto size-12 text-amber" />
+          <h1 className="text-4xl text-amber">{l.title}</h1>
+          <p className="text-muted-foreground">This lesson requires Full Access.</p>
+          <Link
+            to="/unlock"
+            className={cn(btnClass({ variant: "amber", size: "lg" }), "mx-auto")}
+          >
+            Unlock everything — $11.99
+          </Link>
+        </Panel>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6" style={{ "--lesson": `var(--${l.accent})` } as React.CSSProperties}>
       <Link to="/" className="inline-flex items-center gap-1 text-sm font-bold text-cyan">
