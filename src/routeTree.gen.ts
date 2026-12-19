@@ -10,12 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as ChallengesRouteImport } from './routes/challenges'
+import { Route as ChildSafetyRouteImport } from './routes/child-safety'
+import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as JournalRouteImport } from './routes/journal'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RewardsRouteImport } from './routes/rewards'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SourcesRouteImport } from './routes/sources'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VocabularyRouteImport } from './routes/vocabulary'
+import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as LessonsLessonIdRouteImport } from './routes/lessons.$lessonId'
 import { Route as LessonsLessonIdStagesStageIdRouteImport } from './routes/lessons.$lessonId_.stages.$stageId'
 
@@ -24,14 +32,44 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChallengesRoute = ChallengesRouteImport.update({
   id: '/challenges',
   path: '/challenges',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChildSafetyRoute = ChildSafetyRouteImport.update({
+  id: '/child-safety',
+  path: '/child-safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeleteAccountRoute = DeleteAccountRouteImport.update({
+  id: '/delete-account',
+  path: '/delete-account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JournalRoute = JournalRouteImport.update({
   id: '/journal',
   path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RewardsRoute = RewardsRouteImport.update({
@@ -49,9 +87,19 @@ const SourcesRoute = SourcesRouteImport.update({
   path: '/sources',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VocabularyRoute = VocabularyRouteImport.update({
   id: '/vocabulary',
   path: '/vocabulary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LessonsLessonIdRoute = LessonsLessonIdRouteImport.update({
@@ -68,35 +116,59 @@ const LessonsLessonIdStagesStageIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/challenges': typeof ChallengesRoute
+  '/child-safety': typeof ChildSafetyRoute
+  '/cookies': typeof CookiesRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/journal': typeof JournalRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
   '/rewards': typeof RewardsRoute
   '/settings': typeof SettingsRoute
   '/sources': typeof SourcesRoute
+  '/terms': typeof TermsRoute
   '/vocabulary': typeof VocabularyRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/lessons/$lessonId/stages/$stageId': typeof LessonsLessonIdStagesStageIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/challenges': typeof ChallengesRoute
+  '/child-safety': typeof ChildSafetyRoute
+  '/cookies': typeof CookiesRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/journal': typeof JournalRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
   '/rewards': typeof RewardsRoute
   '/settings': typeof SettingsRoute
   '/sources': typeof SourcesRoute
+  '/terms': typeof TermsRoute
   '/vocabulary': typeof VocabularyRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/lessons/$lessonId/stages/$stageId': typeof LessonsLessonIdStagesStageIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/challenges': typeof ChallengesRoute
+  '/child-safety': typeof ChildSafetyRoute
+  '/cookies': typeof CookiesRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/journal': typeof JournalRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
   '/rewards': typeof RewardsRoute
   '/settings': typeof SettingsRoute
   '/sources': typeof SourcesRoute
+  '/terms': typeof TermsRoute
   '/vocabulary': typeof VocabularyRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/lessons/$lessonId_/stages/$stageId': typeof LessonsLessonIdStagesStageIdRoute
 }
@@ -104,46 +176,78 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/challenges'
+    | '/child-safety'
+    | '/cookies'
+    | '/delete-account'
     | '/journal'
+    | '/login'
+    | '/privacy'
     | '/rewards'
     | '/settings'
     | '/sources'
+    | '/terms'
     | '/vocabulary'
+    | '/auth/callback'
     | '/lessons/$lessonId'
     | '/lessons/$lessonId/stages/$stageId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/challenges'
+    | '/child-safety'
+    | '/cookies'
+    | '/delete-account'
     | '/journal'
+    | '/login'
+    | '/privacy'
     | '/rewards'
     | '/settings'
     | '/sources'
+    | '/terms'
     | '/vocabulary'
+    | '/auth/callback'
     | '/lessons/$lessonId'
     | '/lessons/$lessonId/stages/$stageId'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/challenges'
+    | '/child-safety'
+    | '/cookies'
+    | '/delete-account'
     | '/journal'
+    | '/login'
+    | '/privacy'
     | '/rewards'
     | '/settings'
     | '/sources'
+    | '/terms'
     | '/vocabulary'
+    | '/auth/callback'
     | '/lessons/$lessonId'
     | '/lessons/$lessonId_/stages/$stageId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   ChallengesRoute: typeof ChallengesRoute
+  ChildSafetyRoute: typeof ChildSafetyRoute
+  CookiesRoute: typeof CookiesRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
   JournalRoute: typeof JournalRoute
+  LoginRoute: typeof LoginRoute
+  PrivacyRoute: typeof PrivacyRoute
   RewardsRoute: typeof RewardsRoute
   SettingsRoute: typeof SettingsRoute
   SourcesRoute: typeof SourcesRoute
+  TermsRoute: typeof TermsRoute
   VocabularyRoute: typeof VocabularyRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
   LessonsLessonIdRoute: typeof LessonsLessonIdRoute
   LessonsLessonIdStagesStageIdRoute: typeof LessonsLessonIdStagesStageIdRoute
 }
@@ -157,6 +261,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/challenges': {
       id: '/challenges'
       path: '/challenges'
@@ -164,11 +275,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChallengesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/child-safety': {
+      id: '/child-safety'
+      path: '/child-safety'
+      fullPath: '/child-safety'
+      preLoaderRoute: typeof ChildSafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journal': {
       id: '/journal'
       path: '/journal'
       fullPath: '/journal'
       preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rewards': {
@@ -192,11 +338,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vocabulary': {
       id: '/vocabulary'
       path: '/vocabulary'
       fullPath: '/vocabulary'
       preLoaderRoute: typeof VocabularyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lessons/$lessonId': {
@@ -218,12 +378,20 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   ChallengesRoute: ChallengesRoute,
+  ChildSafetyRoute: ChildSafetyRoute,
+  CookiesRoute: CookiesRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
   JournalRoute: JournalRoute,
+  LoginRoute: LoginRoute,
+  PrivacyRoute: PrivacyRoute,
   RewardsRoute: RewardsRoute,
   SettingsRoute: SettingsRoute,
   SourcesRoute: SourcesRoute,
+  TermsRoute: TermsRoute,
   VocabularyRoute: VocabularyRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
   LessonsLessonIdRoute: LessonsLessonIdRoute,
   LessonsLessonIdStagesStageIdRoute: LessonsLessonIdStagesStageIdRoute,
 }

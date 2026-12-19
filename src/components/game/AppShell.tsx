@@ -17,6 +17,7 @@ import logo from "@/assets/discipleranium-logo.png.asset.json";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Switch } from "@/components/ui/switch";
 import { AVATARS } from "@/data/rewards";
+import { useAuth } from "@/lib/auth";
 import { resumeAudio, sfx } from "@/lib/audio";
 import { levelInfo } from "@/lib/progress";
 import { useGame } from "@/lib/store";
@@ -164,6 +165,7 @@ function Onboarding() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { s, hydrated } = useGame();
+  const { user } = useAuth();
   const lv = levelInfo(s.xp);
 
   // Browsers hold audio until the first tap or key press.
@@ -232,6 +234,14 @@ export function AppShell({ children }: { children: ReactNode }) {
               </>
             ) : null}
             <SoundMenu />
+            {hydrated && !user ? (
+              <Link
+                to="/login"
+                className="pop rounded-lg bg-lime px-3 py-1.5 text-xs font-extrabold text-ink"
+              >
+                Sign in
+              </Link>
+            ) : null}
           </div>
         </div>
       </header>
@@ -244,6 +254,17 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         )}
       </main>
+      <footer className="hidden border-t-2 border-border bg-surface/60 md:block">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-1 px-5 py-4 text-xs text-muted-foreground">
+          <Link to="/about" className="hover:text-foreground">About</Link>
+          <Link to="/privacy" className="hover:text-foreground">Privacy</Link>
+          <Link to="/terms" className="hover:text-foreground">Terms</Link>
+          <Link to="/cookies" className="hover:text-foreground">Cookies</Link>
+          <Link to="/child-safety" className="hover:text-foreground">Child Safety</Link>
+          <Link to="/delete-account" className="hover:text-foreground">Delete Account</Link>
+          <span className="text-muted-foreground/60">&copy; {new Date().getFullYear()} Discipleranium</span>
+        </div>
+      </footer>
       <nav
         aria-label="Main"
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t-3 border-ink bg-surface md:hidden"

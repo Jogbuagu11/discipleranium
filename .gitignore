@@ -10,11 +10,15 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dist-mobile
 .output
 .vinxi
 .tanstack/**
 .nitro
 *.local
+
+# Supabase
+supabase/.temp/
 
 # Wrangler / Cloudflare
 .wrangler/

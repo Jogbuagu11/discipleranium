@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "496643657649",
+    "project_id": "discipleranium-15260",
+    "storage_bucket": "discipleranium-15260.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:496643657649:android:b9480d005e07b25efdb790",
+        "android_client_info": {
+          "package_name": "com.app.discipleranium"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtKHe0DqXFAqoVceoZK1S4AihdDPMb6A0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
