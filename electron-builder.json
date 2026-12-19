@@ -1,0 +1,21 @@
+{
+  "appId": "com.app.discipleranium",
+  "productName": "Discipleranium",
+  "directories": {
+    "output": "dist-electron"
+  },
+  "files": [
+    "electron/**/*",
+    "dist-mobile/**/*"
+  ],
+  "mac": {
+    "category": "public.app-category.education",
+    "target": ["dmg", "zip"],
+    "icon": "public/favicon.png",
+    "darkModeSupport": true,
+    "identity": null
+  },
+  "dmg": {
+    "title": "Discipleranium"
+  }
+}

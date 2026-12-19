@@ -1,4 +1,4 @@
-// Local demo progress: everything is kept in this browser's storage, no account or backend.
+// Game progress: localStorage with optional cloud sync when signed in.
 import {
   createContext,
   useCallback,
@@ -13,7 +13,9 @@ import { toast } from "sonner";
 
 import { LESSONS } from "@/data/lessons";
 import { configureAudio, sfx } from "./audio";
+import { useAuth } from "./auth";
 import { dayKey, levelInfo, nextStreak } from "./progress";
+import { loadCloudProgress, saveCloudProgress, syncProfile } from "./sync";
 
 export type Settings = {
   textSize: "m" | "l" | "xl";
@@ -233,10 +235,14 @@ const GameContext = createContext<Ctx | null>(null);
 const KEY = "discipleranium:v1";
 
 export function GameProvider({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
   const [s, setS] = useState<GameState>(DEFAULT_STATE);
   const [hydrated, setHydrated] = useState(false);
   const ref = useRef<GameState>(DEFAULT_STATE);
+  const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const prevUserId = useRef<string | null>(null);
 
+  // --- Hydrate from localStorage ---
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(KEY);
@@ -255,6 +261,47 @@ export function GameProvider({ children }: { children: ReactNode }) {
     }
     setHydrated(true);
   }, []);
+
+  // --- Cloud sync: load on sign-in, merge by XP ---
+  useEffect(() => {
+    const userId = user?.id ?? null;
+    // Only run when user changes (sign-in / sign-out)
+    if (userId === prevUserId.current) return;
+    prevUserId.current = userId;
+
+    if (!userId || !hydrated) return;
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const cloud = await loadCloudProgress(userId);
+        if (cancelled || !cloud) return;
+
+        const local = ref.current;
+        // Keep whichever has more XP
+        const winner: GameState =
+          cloud.xp > local.xp
+            ? { ...DEFAULT_STATE, ...cloud, settings: { ...DEFAULT_STATE.settings, ...(cloud.settings ?? {}) } }
+            : local;
+
+        ref.current = winner;
+        setS(winner);
+        try {
+          window.localStorage.setItem(KEY, JSON.stringify(winner));
+        } catch { /* ignore */ }
+
+        // If local won, push it to cloud so they stay in sync
+        if (local.xp >= cloud.xp) {
+          await saveCloudProgress(userId, winner);
+          await syncProfile(userId, winner);
+        }
+      } catch {
+        // Cloud load failed: continue with local state.
+      }
+    })();
+
+    return () => { cancelled = true; };
+  }, [user?.id, hydrated]);
 
   const update = useCallback((fn: (s: GameState) => GameState) => {
     const prev = ref.current;
@@ -287,6 +334,24 @@ export function GameProvider({ children }: { children: ReactNode }) {
       window.localStorage.setItem(KEY, JSON.stringify(next));
     } catch {
       // Storage full or blocked: progress stays for this visit only.
+    }
+
+    // Debounce cloud save (500ms)
+    const uid = prevUserId.current;
+    if (uid) {
+      if (syncTimer.current) clearTimeout(syncTimer.current);
+      syncTimer.current = setTimeout(() => {
+        const current = ref.current;
+        saveCloudProgress(uid, current).catch(() => {});
+        // Sync profile if name/avatar/color changed
+        if (
+          next.name !== prev.name ||
+          next.avatar !== prev.avatar ||
+          next.color !== prev.color
+        ) {
+          syncProfile(uid, current).catch(() => {});
+        }
+      }, 500);
     }
 
     const before = levelInfo(prev.xp);

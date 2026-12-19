@@ -1,0 +1,39 @@
+desc "Build and upload iOS to TestFlight"
+lane :ios_beta do
+  Dir.chdir("../ios") do
+    sh("fastlane", "beta")
+  end
+end
+
+desc "Build and upload iOS to App Store"
+lane :ios_release do
+  Dir.chdir("../ios") do
+    sh("fastlane", "release")
+  end
+end
+
+desc "Build and upload Android to Play Store internal testing"
+lane :android_beta do
+  Dir.chdir("../android") do
+    sh("fastlane", "beta")
+  end
+end
+
+desc "Build and upload Android to Play Store production"
+lane :android_release do
+  Dir.chdir("../android") do
+    sh("fastlane", "release")
+  end
+end
+
+desc "Build and upload both platforms to beta"
+lane :beta_all do
+  ios_beta
+  android_beta
+end
+
+desc "Build and upload both platforms to production"
+lane :release_all do
+  ios_release
+  android_release
+end
