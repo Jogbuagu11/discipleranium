@@ -21,6 +21,13 @@ dist-electron
 # Supabase
 supabase/.temp/
 
+# Build artifacts
+build/
+android/app/build/
+*.keystore
+*.jks
+android/app/signing.gradle
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

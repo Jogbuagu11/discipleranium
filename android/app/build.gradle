@@ -10,6 +10,14 @@ def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 android {
     namespace = "com.app.discipleranium"
     compileSdk = rootProject.ext.compileSdkVersion
+    signingConfigs {
+        release {
+            storeFile file("../discipleranium.keystore")
+            storePassword "Discipleranium2026"
+            keyAlias "discipleranium"
+            keyPassword "Discipleranium2026"
+        }
+    }
     defaultConfig {
         applicationId "com.app.discipleranium"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -26,6 +34,7 @@ android {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
         }
     }
 }

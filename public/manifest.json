@@ -1,0 +1,19 @@
+{
+  "name": "Discipleranium",
+  "short_name": "Discipleranium",
+  "description": "An interactive, gamified biblical learning adventure for ages 10-14 where Scripture itself is the curriculum.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1333",
+  "theme_color": "#1a1333",
+  "orientation": "any",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
