@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build:mobile",
+  "outputDirectory": "dist-mobile",
+  "framework": null,
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
