@@ -31,6 +31,8 @@ android/app/signing.gradle
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+.env
+.env.*
 
 # Editor directories and files
 .vscode/*
