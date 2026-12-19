@@ -42,3 +42,4 @@ android/app/signing.gradle
 *.njsproj
 *.sln
 *.sw?
+client_secret_*.json
