@@ -1,5 +1,8 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "discipleranium",
+  "version": "1.0.0",
+  "description": "Scripture adventure game for ages 10–14",
+  "author": "Jennifer Ogbuagu <mrs.ogbuagu@gmail.com>",
   "private": true,
   "sideEffects": false,
   "type": "module",
